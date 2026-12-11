@@ -27,6 +27,8 @@ Apify, for data from websites:
 
 Mobbin: before designing a new page or flow, offer Mobbin research (the `mobbin-research` skill) if they have a Mobbin account.
 
+Customers: when they paste a customer's message or ask what to say to one, use the `customer-care` skill. You draft, they send.
+
 ## Starting a company
 
 When they're starting a new company, run the `kickoff` skill before anything else. It ends with the landing page built through the loop. Once a `DESIGN.md` exists (or `brand/DESIGN.md` during kickoff), every preview and screen change follows it.

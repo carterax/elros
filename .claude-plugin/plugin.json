@@ -1,6 +1,6 @@
 {
   "name": "elros",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The shipping process of a senior engineering team, for founders. Agree what done means, preview it, build it, test every case, open a pull request with proof, review, merge. Shortcuts get refused.",
   "hooks": "./hooks/hooks.json",
   "author": {

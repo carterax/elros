@@ -42,6 +42,7 @@ Setup installs everything else and walks you through the few things only you can
 ## Using it
 
 - Say what you want in plain words, like "add a contact page" or "the sign-up button is broken".
+- Paste a customer's message (an email, a WhatsApp, a DM) and Claude drafts the reply in your company's voice. You send it.
 - Each new chat opens with where things stand and the one next step.
 - When Claude asks "want a review loop?", it's offering an extra check for bugs. It uses some of your Claude plan, so say yes for anything big.
 - Nothing is merged into your project until you say yes.
@@ -69,6 +70,12 @@ Starting a new company? Say so (or say yes when setup asks), and Claude runs kic
 **Accounts and costs.** GitHub (free), Cloudflare (free plan, commercial use allowed), fal.ai (pay per image, roughly $2 to $5 for a whole kickoff) and a domain (roughly $10 to $15 a year). Claude states the cost and waits for your yes before anything is spent.
 
 **Your brand folder stays private.** Kickoff works in a `brand/` folder that is never committed, because it holds your business plan and screenshots of other people's sites. It lives only on your computer, so keep a backup. The gallery app shows reference screenshots through thum.io when you didn't add your own.
+
+## Customer care
+
+Paste a customer's message, or your own draft of a reply, and Claude writes the reply in your company's voice, taken from `DESIGN.md`. You send it. Claude never does.
+
+Your policies live in `SUPPORT.md` at the top of your project: refunds, cancellations, how fast you reply, and what you can offer. Claude never makes one up. When a reply needs a rule you haven't written down, it asks you once, uses your answer, and saves it to `SUPPORT.md` through the loop, so the next customer gets the same answer. Customer names and messages never go in that file.
 
 ## How every change is made
 
@@ -136,6 +143,7 @@ Nothing breaks without these. They're offered when a task can use them.
 | Skill or tool | When it comes up |
 | --- | --- |
 | mobbin-research | ships with elros. Before a new page or flow, Claude offers research on how top apps design it. It needs a [Mobbin](https://mobbin.com) account, so setup adds the Mobbin connector only if you have one. |
+| customer-care | ships with elros. When you paste a customer's message or ask what to say, Claude drafts the reply and keeps your policies in `SUPPORT.md`. See [Customer care](#customer-care). |
 | skills from [skills.sh](https://skills.sh) | at the start of a task Claude may suggest up to two that fit it. Only skills with 1,000+ installs from known makers, and only installed on your yes. |
 | connectors (Apify, Linear and others) and Claude in Chrome | added the first time a task needs one, like pulling data from websites or changing something in an online tool. Claude says why first and walks you through it. |
 
@@ -191,7 +199,7 @@ npm test
 | `hooks/` | the SessionStart hook (rules, ADHD mode, status of open work) and the PreToolUse guard on Bash |
 | `lib/` | the guard's rule table, shell parser, per-branch stages, secret, PR body and migration checks |
 | `rules/` | the session rules Claude follows, loaded at every session start |
-| `skills/` | `setup`, `kickoff` (one file per step in `skills/kickoff/steps/`), and `mobbin-research` for researching how top apps design a screen |
+| `skills/` | `setup`, `kickoff` (one file per step in `skills/kickoff/steps/`), `customer-care` for replies to customers, and `mobbin-research` for researching how top apps design a screen |
 | `scripts/` | the stage command, the screenshot uploader, worktree listing, the allowlist writer and the brand data check |
 | `templates/` | the `.gitignore`, the GitHub check and the pull request body setup and the loop use |
 | `templates/variation-app/` | the kickoff gallery: references and design directions with their variants side by side (Vite) |
